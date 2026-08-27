@@ -1,0 +1,22 @@
+% Deprecated D&D-oriented aliases (prefer creaturebox / rpg-power)
+\let\monsterbox\creaturebox
+\let\endmonsterbox\endcreaturebox
+\let\monsterboxbg\creatureboxbg
+\let\endmonsterboxbg\endcreatureboxbg
+\let\monsterboxnobg\creatureboxnobg
+\let\endmonsterboxnobg\endcreatureboxnobg
+\let\rpgmonstersection\rpgcreaturesection
+
+\NewDocumentEnvironment{rpg-monsteraction}{o}{%
+  \IfValueTF{#1}{\begin{rpg-creatureaction}[#1]}{\begin{rpg-creatureaction}}%
+}{\end{rpg-creatureaction}}
+
+\newenvironment{rpg-spell}[6]{%
+  \begin{rpg-power}{#1}{#2}
+    \begin{rpg-powermeta}
+      \powermeta{Casting Time}{#3}
+      \powermeta{Range}{#4}
+      \powermeta{Components}{#5}
+      \powermeta{Duration}{#6}
+    \end{rpg-powermeta}
+}{\end{rpg-power}}

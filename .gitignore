@@ -4,3 +4,9 @@
 *.blg
 *.bbl
 *.synctex.gz
+*.toc
+*.out
+*.lof
+*.lot
+*.fdb_latexmk
+_minted*

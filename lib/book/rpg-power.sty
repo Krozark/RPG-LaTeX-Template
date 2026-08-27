@@ -1,0 +1,23 @@
+% System-agnostic power / ability / move block
+\newcommand{\rpgpowerheader}[2]{%
+  \subtitlesection{#1}{#2}%
+}
+
+% \begin{rpg-power}{Name}{Subtitle}
+%   \begin{rpg-powermeta}
+%     \powermeta{Cost}{1 Momentum}
+%     \powermeta{Range}{Close}
+%   \end{rpg-powermeta}
+%   Description...
+% \end{rpg-power}
+\newenvironment{rpg-power}[2]
+  {\rpgpowerheader{#1}{#2}\vspace{-0.5ex}}
+  {\vspace{\baselineskip}}
+
+\newenvironment{rpg-powermeta}
+  {\begin{description}[font=\normalfont\textbf,noitemsep,topsep=0.5ex,leftmargin=1em]}
+  {\end{description}}
+
+\newcommand{\powermeta}[2]{%
+  \item[#1:] #2%
+}

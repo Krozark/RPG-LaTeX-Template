@@ -1,60 +1,83 @@
-# RPG LaTeX Template
+# Ludeum RPG LaTeX Template
 
-This is an attempt at a RPG LaTeX template.
-The template compiles with xetex and pdflatex.
+A configurable LaTeX template for writing your own RPG **core books** and **adventures**.
+Visual identity comes from themes (default: [ludeum](https://ludeum.io)); content blocks are system-agnostic.
 
-### Book
-Full preview https://github.com/Krozark/RPG-LaTeX-Template/blob/master/sample/book.pdf
+Compiles with **XeLaTeX** (book / adventure). Cards compile with **pdfLaTeX** or XeLaTeX.
 
-![Preview](https://raw.githubusercontent.com/Krozark/RPG-LaTeX-Template/master/sample/book.jpg)
+### Previews
 
-### Cards
-![Preview](https://raw.githubusercontent.com/Krozark/RPG-LaTeX-Template/master/sample/cards.png)
+- Rulebook sample: `book.tex` → `book.pdf`
+- Adventure sample: `adventure.tex` → `adventure.pdf`
+- Cards sample: `cards.tex` → `cards.pdf`
 
-### Installation
+Upstream sample renders (original project): [book](https://github.com/Krozark/RPG-LaTeX-Template/blob/master/sample/book.pdf) · [cards](https://github.com/Krozark/RPG-LaTeX-Template/blob/master/sample/cards.png)
 
-Just clone the repo. From terminal:
+### Quick start
 
 ```sh
-$ git clone https://github.com/Krozark/RPG-LaTeX-Template.git
-$ cd RPG-Latex-Template
-$ xelatex book.tex
-$ pdflatex cards.tex
+git clone <your-fork-url>
+cd RPG-LaTeX-Template
+# edit config/project.tex
+xelatex book.tex
+xelatex adventure.tex
+pdflatex cards.tex
 ```
 
-If you don't have LaTeX installed, the following should help you out:
+If you do not have LaTeX installed:
+
+#### macOS (MacTeX)
+
+```sh
+brew install --cask mactex-no-gui
+```
+
 #### Ubuntu
+
 ```sh
 sudo apt-get install texlive-full
 ```
+
 #### Arch
+
 ```sh
-sudo pacman -S texlive-bin texlive-core texlive-latexextra
+sudo pacman -S texlive-bin texlive-core texlive-latexextra texlive-fontspec
 ```
-It's a bit unclear exactly what subset of features this module needs. As a general rule, we'd recommend installing one of larger ones.
 
-### Todo's
+### Configuration
 
- - Consider implementing more complex tables for monsters, etc.
- - Clean up the table-preset
- - Create more elegant solution for spacing before and after boxes (using \vspace is rather rigid when two boxes follow in a row)
- - Add subtitle option for boxes
- - Sort out box-decals when boxes break column or page
- - Look into adding the ability to add large images to the document. There are some documents made with InDesign out there that accomplish this quite well.
+| File | Purpose |
+|------|---------|
+| `config/project.tex` | Title, subtitle, author, logo/cover paths |
+| `lib/themes/ludeum/` | Publisher theme (colors, fonts, chrome) |
+| `lib/themes/game/` | Game-system overrides (rename when your system has a name) |
 
+Load themes in the document:
 
-### Credit
+```tex
+\usepackage[theme=ludeum,system=game]{lib/rpg-book}
+```
 
- - Sword : http://opengameart.org/content/medieval-sword
- - Icons : http://game-icons.net/
- - The fonts in this documents were made by Reddit user /u/Solbera, and are released under the CC-BY-SA 4.0 license.
- - Some decorations (footers, headers, etc.) were ripped and vectorialised from the Player's Handbook and are probably not safe to redistribute as such.
- - The background image is from the Homebrewery, created by Scott Tolksdorf, and is released under the MIT license.
- - D\&D, the D\&D logos are intellectual property of Wizards of the Coast LLC.
- - The fonts in this documents were made by Reddit user /u/Solbera, and are released under the CC-BY-SA 4.0 license.
- - Medieval city concept by DeviantArt user davidhueso, released under the CC-BY-NC 3.0 license. (https://www.deviantart.com/davidhueso/art/Medieval-city-concept-372052489)
- - Dagoth Ur Dominion by DeviantArt user Hieronymus7Z, released under the CC-BY-NC-SA 3.0 license. http://hieronymus7z.deviantart.com/art/Dagoth-Ur-Dominion-563369182
- - Imoreith Tundra by DeviantArt user Karbo, released under the CC-BY-NC-SA 3.0 license. http://karbo.deviantart.com/art/Imoreith-Tundra-263257153
- - Cover image: Winter Night by DeviantArt user TomPrante, released under the CC-BY-SA 3.0 license. http://tomprante.deviantart.com/art/Winter-Night-498937866
- 
+Optional package options: `bg=full|print|none`, `nomultitoc`, `justified`.
 
+### Authoring blocks
+
+- Boxes: `rpg-commentbox`, `rpg-warnbox`, `rpg-suggestionbox`, `rpg-quotebox`, `rpg-examplebox`, `rpg-titlebox`
+- Tables: `rpg-table`, `rpg-table2`, `rpg-longtable`
+- Creatures / NPCs: `creaturebox` with `\basics`, `\begin{rpg-traits}`, `rpg-creatureaction`
+- Powers / abilities: `rpg-power` with `\powermeta`
+- Legacy aliases: `monsterbox`, `rpg-spell` (prefer the new names)
+
+### Fonts
+
+Default theme bundles **Inter** (OFL) under `lib/themes/ludeum/fonts/`.
+Place `Geist-Regular.otf` / `Geist-Bold.otf` there to match ludeum.io typography.
+
+### Credits
+
+- Based on [Krozark/RPG-LaTeX-Template](https://github.com/Krozark/RPG-LaTeX-Template) (MIT) — see [LICENSE.txt](LICENSE.txt).
+- Ludeum brand colors and mark © ludeum.
+- Icons: [game-icons.net](http://game-icons.net/), [OpenGameArt sword](http://opengameart.org/content/medieval-sword).
+- Sample cover/art attributions from the upstream project remain in `sample/` and older `img/` assets where still present.
+
+PHB-derived parchment decorations from the upstream template are **not** used by the Ludeum theme. Prefer `lib/themes/ludeum/` assets and TikZ chrome.

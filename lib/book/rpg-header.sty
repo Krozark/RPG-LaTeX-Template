@@ -1,66 +1,85 @@
-\RequirePackage{fancyhdr} 			  % Adaptation of the footers
+% Geometric headers and footers (theme-driven; no parchment scroll art)
+\RequirePackage{fancyhdr}
 
-% Setup for custom footer
 \pagestyle{fancy}
 
-\newlength{\nobgfooterheight}
-\setlength{\nobgfooterheight}{\paperheight}
-\addtolength{\nobgfooterheight}{-1in}
-\addtolength{\nobgfooterheight}{-\topmargin}
-\addtolength{\nobgfooterheight}{-\headheight}
-\addtolength{\nobgfooterheight}{-\headsep}
-\addtolength{\nobgfooterheight}{-\textheight}
-\addtolength{\nobgfooterheight}{-\footskip}
+\renewcommand{\headrulewidth}{0.0pt}
+\renewcommand{\footrulewidth}{0.0pt}
 
-\renewcommand{\headrulewidth}{0.0pt} %no rule for header
-\renewcommand{\footrulewidth}{0.0pt} %no rule for footer
+\fancyhf{}
 
-\fancyhf{} % clear all headers and footers
-
-\fancyhead{
+% Optional full-page background image when \rpg@ThemeBg is non-empty
+\newcommand{\rpg@DrawPageBg}{%
+  \ifdefempty{\rpg@ThemeBg}{}{%
     \begin{tikzpicture}[remember picture,overlay]
-        \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{lib/book/img/background}};
-    \end{tikzpicture}
+      \node[inner sep=0pt] at (current page.center) {%
+        \includegraphics[width=\paperwidth,height=\paperheight]{\rpg@ThemeBg}};
+    \end{tikzpicture}%
+  }%
 }
 
-\fancyfoot[LE]{
-    \begin{tikzpicture}[remember picture,overlay]
-        \node[xscale=-1,inner sep=0pt,anchor=south,nearly opaque] at (current page.south) {\includegraphics[width=\paperwidth,height=43pt]{lib/book/img/footerscroll}};
-        \node[xshift=20pt,yshift=30pt] at (current page.south west) {\rpg@PageNumberFont\textcolor{pagegold}{\thepage}};
-        \node[anchor=south west,xshift=\marginparwidth+\marginparpush,yshift=27pt] at (current page.south west) {\rpg@FooterFont{\textcolor{pagegold}{\nouppercase\leftmark}}};
-    \end{tikzpicture}
+\fancyhead{%
+  \rpg@DrawPageBg
 }
 
-\fancyfoot[RO]{
-    \begin{tikzpicture}[remember picture,overlay]
-        \node[inner sep=0pt,anchor=south,nearly opaque] at (current page.south) {\includegraphics[width=\paperwidth,height=43pt]{lib/book/img/footerscroll}};
-        \node[xshift=-20pt,yshift=30pt] at (current page.south east) {\rpg@PageNumberFont\textcolor{pagegold}{\thepage}};
-        \node[anchor=south east,xshift=-\marginparwidth-\marginparpush,yshift=27pt] at (current page.south east) {\rpg@FooterFont{\textcolor{pagegold}{\nouppercase\leftmark}}};
-    \end{tikzpicture}
+\newcommand{\rpg@FooterBar}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \shade[left color=ludeumMagenta,right color=ludeumOrange]
+      ([yshift=18pt]current page.south west) rectangle
+      ([yshift=20pt]current page.south east);
+    \fill[ludeumCard]
+      (current page.south west) rectangle
+      ([yshift=18pt]current page.south east);
+  \end{tikzpicture}%
+}
+
+\fancyfoot[LE]{%
+  \rpg@FooterBar
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west,xshift=24pt,yshift=5pt]
+      at (current page.south west)
+      {\rpg@PageNumberFont\textcolor{ludeumOrange}{\thepage}};
+    \node[anchor=south west,xshift=48pt,yshift=5pt]
+      at (current page.south west)
+      {\rpg@FooterFont\textcolor{ludeumMuted}{\nouppercase\leftmark}};
+  \end{tikzpicture}%
+}
+
+\fancyfoot[RO]{%
+  \rpg@FooterBar
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east,xshift=-24pt,yshift=5pt]
+      at (current page.south east)
+      {\rpg@PageNumberFont\textcolor{ludeumOrange}{\thepage}};
+    \node[anchor=south east,xshift=-48pt,yshift=5pt]
+      at (current page.south east)
+      {\rpg@FooterFont\textcolor{ludeumMuted}{\nouppercase\leftmark}};
+  \end{tikzpicture}%
 }
 
 \fancypagestyle{plain}{}
 
-
 \fancypagestyle{part}{
-    \fancyhf{} % clear all headers and footers
-    \fancyhead{
-        \begin{tikzpicture}[remember picture,overlay]
-            \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{lib/book/img/part-cover}};
-            \node[inner sep=0pt,anchor=north] at (current page.north) {\includegraphics[width=\paperwidth]{lib/book/img/header-part-circ}};
-            \node[inner sep=0pt,anchor=north west] at (current page.north west) {\includegraphics[width=.5\paperwidth]{lib/book/img/header-part}};
-            \node[xscale=-1, inner sep=0pt, anchor=north west] at (current page.north east) {\includegraphics[width=.5\paperwidth]{lib/book/img/header-part}};
-        \end{tikzpicture}
-    }
+  \fancyhf{}
+  \fancyhead{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[ludeumPaper] (current page.south west) rectangle (current page.north east);
+      \shade[left color=ludeumMagenta,right color=ludeumOrange]
+        ([yshift=-8pt]current page.north west) rectangle
+        ([yshift=-12pt]current page.north east);
+      \node[anchor=north,yshift=-24pt] at (current page.north) {\rpgLogoMark[1.6cm]};
+    \end{tikzpicture}%
+  }
 }
 
 \fancypagestyle{chapter}{
-    \thispagestyle{fancy}
-    \fancyhead{
-        \begin{tikzpicture}[remember picture,overlay]
-            \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{lib/book/img/background}};
-            \node[inner sep=0pt,anchor=north west] at (current page.north west) {\includegraphics[width=.5\paperwidth]{lib/book/img/header-chapter}};
-            \node[xscale=-1, inner sep=0pt, anchor=north west] at (current page.north east) {\includegraphics[width=.5\paperwidth]{lib/book/img/header-chapter}};
-        \end{tikzpicture}
-    }
+  \thispagestyle{fancy}
+  \fancyhead{%
+    \rpg@DrawPageBg
+    \begin{tikzpicture}[remember picture,overlay]
+      \shade[left color=ludeumMagenta,right color=ludeumOrange]
+        ([yshift=-10pt]current page.north west) rectangle
+        ([yshift=-13pt]current page.north east);
+    \end{tikzpicture}%
+  }
 }

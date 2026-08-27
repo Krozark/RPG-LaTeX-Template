@@ -1,0 +1,32 @@
+% Geometric Ludeum page chrome (no PHB scroll art).
+\newcommand{\rpg@ThemeBg}{}%
+\newcommand{\rpg@ThemeLogo}{lib/themes/ludeum/img/logo}
+\newcommand{\rpg@ThemePartBg}{}
+\newcommand{\rpg@ThemeChapterHeader}{}
+
+% TikZ Ludeum mark: ring + stem + middle-dot
+\newcommand{\rpgLogoMark}[1][2cm]{%
+  \begin{tikzpicture}
+    \definecolor{lm}{HTML}{E91E8C}
+    \definecolor{lo}{HTML}{FF6B35}
+    \pgfmathsetmacro{\s}{0.5*#1}
+    \path[use as bounding box] (-\s,-\s) rectangle (\s,\s);
+    \begin{scope}
+      \clip (0,0) circle[radius=\s]
+            (0,0) circle[radius=0.83*\s];
+      \shade[left color=lm,right color=lo]
+        (-\s,-\s) rectangle (\s,\s);
+    \end{scope}
+    \begin{scope}
+      \clip[rounded corners=0.11*\s]
+        (-0.28*\s,-0.45*\s) rectangle (-0.06*\s,0.45*\s);
+      \shade[left color=lm,right color=lo]
+        (-0.4*\s,-0.6*\s) rectangle (0.1*\s,0.6*\s);
+    \end{scope}
+    \begin{scope}
+      \clip (0.17*\s,0) circle[radius=0.12*\s];
+      \shade[left color=lm,right color=lo]
+        (0,-0.2*\s) rectangle (0.4*\s,0.2*\s);
+    \end{scope}
+  \end{tikzpicture}%
+}

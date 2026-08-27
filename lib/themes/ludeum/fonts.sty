@@ -1,0 +1,47 @@
+% Ludeum typography: Geist if present, else bundled Inter, else engine default.
+\RequirePackage{fontspec}
+
+\newcommand{\rpg@TitleFont}{\normalfont\bfseries\Huge}
+\newcommand{\rpg@TableTitleFont}{\sffamily\bfseries}
+\newcommand{\rpg@TableBodyFont}{\sffamily}
+\newcommand{\rpg@BoxTitleFont}{\sffamily\bfseries\color{ludeumInk}}
+\newcommand{\rpg@BoxBodyFont}{\sffamily}
+\newcommand{\rpg@StatBlockTitleFont}{\sffamily\bfseries}
+\newcommand{\rpg@StatBlockSubtitleFont}{\sffamily\bfseries}
+\newcommand{\rpg@StatBlockBodyFont}{\sffamily}
+\newcommand{\rpg@FooterFont}{\sffamily}
+\newcommand{\rpg@PageNumberFont}{\sffamily}
+\newcommand{\rpg@DisplayFont}{\sffamily\bfseries}
+
+\newcommand{\rpg@LoadThemeFont}[2]{%
+  \setmainfont{#1}[
+    Path = lib/themes/ludeum/fonts/,
+    Extension = #2,
+    UprightFont = *-Regular,
+    BoldFont = *-Bold,
+    ItalicFont = *-Italic,
+    BoldItalicFont = *-BoldItalic,
+  ]%
+  \setsansfont{#1}[
+    Path = lib/themes/ludeum/fonts/,
+    Extension = #2,
+    UprightFont = *-Regular,
+    BoldFont = *-Bold,
+    ItalicFont = *-Italic,
+    BoldItalicFont = *-BoldItalic,
+  ]%
+}
+
+\IfFileExists{lib/themes/ludeum/fonts/Geist-Regular.otf}{%
+  \rpg@LoadThemeFont{Geist}{.otf}%
+}{%
+  \IfFileExists{lib/themes/ludeum/fonts/Geist-Regular.ttf}{%
+    \rpg@LoadThemeFont{Geist}{.ttf}%
+  }{%
+    \IfFileExists{lib/themes/ludeum/fonts/Inter-Regular.ttf}{%
+      \rpg@LoadThemeFont{Inter}{.ttf}%
+    }{%
+      \PackageWarning{rpg}{No theme fonts found; using fontspec engine defaults.}%
+    }%
+  }%
+}

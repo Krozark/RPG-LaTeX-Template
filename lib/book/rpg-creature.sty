@@ -1,0 +1,157 @@
+% System-agnostic creature / NPC stat block
+\RequirePackage{fp}
+\RequirePackage{xstring}
+
+% Dice average helper: \rpgdice{2d6+3} -> "10 (2d6 + 3)"
+\newcommand{\rpgdice}[1]{%
+	\StrSubstitute{#1}{ }{}[\DiceArg]%
+	\StrCut{\DiceArg}{d}\DiceNum\DiceSides%
+	\StrCut{\DiceSides}{+}\DiceSides\DiceAddMod%
+	\StrCut{\DiceSides}{-}\DiceSides\DiceSubMod%
+	\FPeval{\DiceAvg}{(\DiceSides+1)/2*\DiceNum}%
+	\IfInteger{\DiceAddMod}{%
+		\FPadd{\DiceAvg}{\DiceAvg}{\DiceAddMod}%
+		\def\DiceMod{ + \DiceAddMod}%
+	}{%
+		\IfInteger{\DiceSubMod}{%
+			\FPsub{\DiceAvg}{\DiceAvg}{\DiceSubMod}%
+			\def\DiceMod{ \(-\) \DiceSubMod}%
+		}{%
+			\def\DiceMod{}%
+		}%
+	}%
+	\FPtrunc{\DiceAvg}{\DiceAvg}{0}%
+	\FPprint{\DiceAvg\ (\DiceNum d\DiceSides\DiceMod)}%
+}
+
+% Optional modifier helper for systems that use ability scores
+\newcommand{\stat}[1]{%
+	\FPeval{\mod}{(#1 - 10)/2}%
+	\FPifpos\mod%
+	\FPeval{\mod}{clip(trunc(mod,0))}#1\ (+\mod)%
+	\else%
+	\FPeval{\mod}{clip(abs(trunc(mod-0.5,0)))}#1\ (\(-\)\mod)%
+	\fi%
+}
+
+\newtcolorbox{creatureboxnobg}[2][]{
+	enhanced,
+	frame hidden,
+	boxrule=0pt,
+	breakable,
+	boxsep=0pt,
+	toptitle=3mm,
+	left=0pt,
+	right=0pt,
+	arc=0mm,
+	opacityback=0,
+	colframe=title1,
+	fonttitle=\rpg@StatBlockTitleFont\Large,
+	fontupper=\rpg@StatBlockBodyFont,
+	title=#2,
+	coltitle=title1,
+	#1
+}
+
+\newtcolorbox{creatureboxbg}[2][]{
+  enhanced,
+  frame hidden,
+  before skip=7pt plus 2pt,
+  boxrule=0pt,
+  breakable,
+  boxsep=0pt,
+  toptitle=11pt,
+  left=7pt,
+  right=7pt,
+  bottom=11pt,
+  arc=0mm,
+  oversize=0pt,
+  borderline north={3pt}{0pt}{title1},
+  borderline north={1.5pt}{0.75pt}{statblockribbon},
+  borderline south={3pt}{0pt}{title1},
+  borderline south={1.5pt}{0.75pt}{statblockribbon},
+  colback=statblockbg,
+  colbacktitle=statblockbg,
+  colframe=title1,
+  fonttitle=\rpg@StatBlockTitleFont\Large,
+  coltitle=title1,
+  fontupper=\rpg@StatBlockBodyFont,
+  title=#2,
+  #1
+}
+
+\iftoggle{bool-bg}{
+  \let\creaturebox\creatureboxbg%
+  \let\endcreaturebox\endcreatureboxbg%
+}{
+  \let\creaturebox\creatureboxnobg%
+  \let\endcreaturebox\endcreatureboxnobg%
+}
+
+\newcommand{\rpgcreaturesection}[1]{%
+  \begingroup
+    \par\medskip\color{title1}
+    \rpg@StatBlockSubtitleFont\large #1
+    \vspace{3pt}
+    \hrule height 0.6pt
+    \vspace{3pt}
+  \endgroup%
+}
+
+\NewDocumentEnvironment{rpg-creatureaction}{o}{%
+  \IfValueTF{#1}{%
+    \smallskip\emph{\textbf{#1.}}%
+  }{\unskip}%
+}{\par}
+
+\newlist{rpg@creatureattrs}{description}{1}
+\setlist[rpg@creatureattrs]{
+    before=\color{title1},
+    font=\rpg@StatBlockBodyFont\textbf,
+    labelsep=\widthof{ },
+    noitemsep,
+    nosep,
+}
+
+\newcommand{\rpg@creatureattr}[2]{%
+  \item[#2] \commandkey{#1}
+}
+
+\newcommand{\rpg@ifcreatureattr}[2]{%
+  \ifcommandkey{#1}{%
+    \item[#2] \commandkey{#1}
+  }{}%
+}
+
+\newcommand{\trait}[2]{%
+  \item[#1] #2%
+}
+
+\newenvironment{rpg-traits}{%
+  \begin{rpg@creatureattrs}
+}{%
+  \end{rpg@creatureattrs}
+}
+
+% Optional keyed helpers for common fields
+\newkeycommand\basics[defense=, vitality=, speed=]{%
+  \begin{rpg@creatureattrs}
+    \rpg@ifcreatureattr{defense}{\defensename}
+    \rpg@ifcreatureattr{vitality}{\vitalityname}
+    \rpg@ifcreatureattr{speed}{\speedname}
+  \end{rpg@creatureattrs}%
+}
+
+\newkeycommand\details[
+  skills=,
+  senses=,
+  languages=,
+  tags=,
+  ]{%
+  \begin{rpg@creatureattrs}
+    \rpg@ifcreatureattr{skills}{\skillsname}
+    \rpg@ifcreatureattr{senses}{\sensesname}
+    \rpg@ifcreatureattr{languages}{\languagesname}
+    \rpg@ifcreatureattr{tags}{\tagsname}
+  \end{rpg@creatureattrs}%
+}

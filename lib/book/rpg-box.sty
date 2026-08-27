@@ -105,13 +105,9 @@
 	colbacktitle=bgtan,
 	arc=0mm,
 	fonttitle=\rpg@BoxTitleFont,
-	borderline west={1pt}{-0.5pt}{title1},
-	borderline east={1pt}{-0.5pt}{title1},
+	borderline west={2pt}{-0.5pt}{title1},
+	borderline east={2pt}{-0.5pt}{title2},
 	fontupper=\rpg@BoxBodyFont,
-	%title=#2,
-	overlay={
-		\foreach \n in {north east,north west,south east,south west}
-		{\draw [title1, fill=title1] (frame.\n) circle (2pt); }; },
 	after={\vspace{5pt plus 1pt}\noindent}
 }
 

@@ -1,7 +1,14 @@
-\usepackage{graphicx}
+% Simple accent bullet (no PHB/weapon art dependency)
+\newcommand{\rpg@listbullet}{%
+  \textcolor{ludeumMagenta}{\textbullet}%
+}
 
-\newenvironment{rpg-list}{ 
-    \begin{list}{\includegraphics[scale=0.4]{lib/book/img/weapons.png}}{}
-}{
-	\end{list}
+\newenvironment{rpg-list}{%
+  \begin{list}{\rpg@listbullet}{%
+      \setlength{\leftmargin}{1.2em}%
+      \setlength{\itemsep}{0.3ex}%
+      \setlength{\parsep}{0pt}%
+    }%
+}{%
+  \end{list}%
 }

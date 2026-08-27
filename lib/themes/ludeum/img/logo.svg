@@ -1,0 +1,13 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ludeum">
+  <defs>
+    <linearGradient id="ludeumGradient" x1="60" y1="40" x2="340" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e91e8c"/>
+      <stop offset="1" stop-color="#ff6b35"/>
+    </linearGradient>
+  </defs>
+  <!-- Ring -->
+  <circle cx="200" cy="200" r="166" stroke="url(#ludeumGradient)" stroke-width="34"/>
+  <!-- Lowercase l (stem) + centered middle-dot beside it (the brand separator ·) -->
+  <rect x="144" y="110" width="44" height="180" rx="22" fill="url(#ludeumGradient)"/>
+  <circle cx="234" cy="200" r="24" fill="url(#ludeumGradient)"/>
+</svg>

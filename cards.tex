@@ -2,25 +2,24 @@
 
 \usepackage{lib/rpg-card}
 
-
 \begin{document}
 \begin{center}
     \pagestyle{empty}
 
     \begin{tikzpicture}
         \cardbackground{img/cat.jpg}
-        \cardtypeMonster{Object type}
+        \cardtypeMonster{Contact}
         \cardtitle{Mad cat}
         \cardcontent{I will destroy you!}{Let me catch you ...}
-        \cardprice{2} % this line is optional
+        \cardprice{2}
         \cardborder
     \end{tikzpicture}
     \hspace{5mm}
     \begin{tikzpicture}
         \cardbackground{img/olw.jpg}
-        \cardtypeObject{object type}
+        \cardtypeObject{Relic}
         \cardtitle{Slipper Chapel}
-        \cardcontent{}{}
+        \cardcontent{A quiet place.}{Spend to ask one true question.}
         \cardprice{42}
         \cardborder
     \end{tikzpicture}
@@ -29,11 +28,11 @@
         \cardbackground{img/axe.png}
         \cardtypeEquipement{img/gloves.png}{Hand}
         \cardtitle{Axe}
-        \cardcontent{}{}
+        \cardcontent{Heavy.}{Close · Loud}
         \cardprice{12}
         \cardborder
     \end{tikzpicture}
     \hspace{5mm}
-    
+
 \end{center}
 \end{document}

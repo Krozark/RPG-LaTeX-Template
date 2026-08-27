@@ -4,42 +4,34 @@
 % Prerequisite Packages
 %
 
-% Set a different geometry with \newgeometry
 \usepackage[
-  bindingoffset=15pt, % .2in
-  hmargin=50pt,       % .7in
-  top=40pt,           % .55in
-  bottom=50pt,        % .7in
-  footskip=30pt,      % makes the footer text line up with the graphic
+  bindingoffset=15pt,
+  hmargin=50pt,
+  top=40pt,
+  bottom=50pt,
+  footskip=30pt,
   scale=0.90,
 ]{geometry}
 
-% Loaded before tikz to avoid package option conflict with pgf.
 \RequirePackage[table]{xcolor}
-
-\RequirePackage[cm]{fullpage}     % Small margins
-
+\RequirePackage[cm]{fullpage}
 \RequirePackage{array}
 \RequirePackage{calc}
 \RequirePackage{enumitem}
 \RequirePackage{ifluatex}
 \RequirePackage{keycommand}
-%\RequirePackage{ragged2e}
-%\RequirePackage[document]{ragged2e}
-%\RequirePackage{microtype}        % Improve ragged2e hyphenation and overfull boxes
 \RequirePackage{tabularx}
-\RequirePackage[most]{tcolorbox}  % used for some boxes
+\RequirePackage[most]{tcolorbox}
 \RequirePackage{tikz}
 \RequirePackage{xkeyval}
 \RequirePackage{xparse}
 \RequirePackage[hidelinks]{hyperref}
 \RequirePackage{multicol}
+\RequirePackage{etoolbox}
 
-% \rpg@deprecate{<command or environment>}{<version>}[<suggestion>]
 \DeclareDocumentCommand{\rpg@deprecate}{m m o}{%
   \PackageWarning{rpg}{#1 is deprecated and will be removed in version #2.\IfNoValueF{#3}{ #3}}
 }
-
 
 %
 % Options
@@ -48,19 +40,14 @@
 \newtoggle{bool-bg}
 \newtoggle{bool-footer-scroll}
 \DeclareOptionX{bg}[full]{%
-  % This macro call looks complicated, but simply sets up a case environment
-  % to process choices. Refer to the xkeyval documentation for details.
   \XKV@cc*+[\val\index]{#1}{full,none,print}{%
     \ifcase\index\relax
-    % full
     \toggletrue{bool-bg}
     \toggletrue{bool-footer-scroll}
     \or
-    % none
     \togglefalse{bool-bg}
     \togglefalse{bool-footer-scroll}
     \or
-    % print
     \togglefalse{bool-bg}
     \toggletrue{bool-footer-scroll}
     \fi
@@ -69,7 +56,6 @@
   }
 }
 
-% Legacy bg option variants.
 \DeclareOptionX{bg-full}{%
   \rpg@deprecate{bg-full}{0.7}[Use bg=full instead.]
   \toggletrue{bool-bg}
@@ -88,65 +74,58 @@
 \DeclareOptionX{bg-a4}{\rpg@deprecate{bg-a4}{0.7}[Remove call to this package option.]}
 \DeclareOptionX{bg-letter}{\rpg@deprecate{bg-letter}{0.7}[Remove call to this package option.]}
 
-% Toggle justification (official books are flush left).
 \newtoggle{justified}
 \DeclareOptionX{justified}{\toggletrue{justified}}
 
-% Toggle multitoc.
 \newtoggle{multitoc}
 \settoggle{multitoc}{true}
 \DeclareOptionX{nomultitoc}{\togglefalse{multitoc}}
 
-% Default Settings
-\ExecuteOptionsX{bg=full}
+\newcommand{\rpg@theme}{ludeum}
+\newcommand{\rpg@system}{game}
+\DeclareOptionX{theme}{\renewcommand{\rpg@theme}{#1}}
+\DeclareOptionX{system}{\renewcommand{\rpg@system}{#1}}
+
+\ExecuteOptionsX{bg=full,theme=ludeum,system=game}
 \ProcessOptionsX\relax
 
+% Theme colors + fonts before structural modules
+\edef\rpg@req{lib/themes/\rpg@theme/colors}\expandafter\RequirePackage\expandafter{\rpg@req}
+\edef\rpg@req{lib/themes/\rpg@theme/fonts}\expandafter\RequirePackage\expandafter{\rpg@req}
 
-% Load other modules of this package
+% Shared modules (structure)
 \RequirePackage{lib/book/rpg-art}
 \RequirePackage{lib/book/rpg-box}
-\RequirePackage{lib/book/rpg-colors}
-\RequirePackage{lib/book/rpg-fonts}     % font definitions
-\RequirePackage{lib/book/rpg-header}    % fancy headers and footers
 \RequirePackage{lib/book/rpg-list}
-\RequirePackage{lib/book/rpg-monster}
+\RequirePackage{lib/book/rpg-creature}
 \RequirePackage{lib/book/rpg-sections}
-\RequirePackage{lib/book/rpg-spell}
-\RequirePackage{lib/book/rpg-strings}   % Load document strings
+\RequirePackage{lib/book/rpg-power}
+\RequirePackage{lib/book/rpg-strings}
 \RequirePackage{lib/book/rpg-table}
 
-% Set paragraph and line spacing
-%\linespread{1.1}%
-%\setlength{\parindent}{1em}
-%\setlength{\RaggedRightRightskip}{0pt plus 1cm}
-%\setlength{\RaggedRightParindent}{\parindent}
-%\hyphenpenalty=1000  % Fewer hyphens
-%
-%% Set left justification if not justified
-%\nottoggle{justified}{\RaggedRight}
+% Chrome + game-system overrides, then headers
+\edef\rpg@req{lib/themes/\rpg@theme/chrome}\expandafter\RequirePackage\expandafter{\rpg@req}
+\edef\rpg@sysfile{lib/themes/\rpg@system/theme.sty}
+\IfFileExists{\rpg@sysfile}{%
+  \edef\rpg@req{lib/themes/\rpg@system/theme}\expandafter\RequirePackage\expandafter{\rpg@req}%
+}{%
+  \PackageWarning{rpg}{System theme '\rpg@system' not found; using publisher theme only.}%
+}
+\RequirePackage{lib/book/rpg-header}
+\RequirePackage{lib/book/rpg-compat}
 
-%
-% Style Parameters
-%
-
-% Disable space between paragraphs.
 \setlength{\parskip}{0pt}
 
-% Font environment
 \newenvironment{lmss}{%
   \rpg@deprecate{lmss}{0.7}
   \fontfamily{lmss}\selectfont
   }{}
 
-% Columns setup
-\setlength{\columnsep}{25pt}  % .35in
+\setlength{\columnsep}{25pt}
 
-% Customize itemize environment.
 \setlist{leftmargin=1em}
 \setitemize{noitemsep,topsep=0.5ex}
 \renewcommand{\labelitemi}{\raisebox{0.25ex}{\tiny{\( \bullet \)}}}
-
-
 
 \newcommand{\rpghline}{
   \noindent
@@ -156,10 +135,6 @@
   \par%
 }
 
-
-% Either hilariously, or infuriatingly, the \ifcommandkey
-% implementation is buggy. Here is a re-implementation
-% from tex.stackexchange.
 \begingroup
 \makeatletter
 \catcode`\/=8 %

@@ -1,0 +1,97 @@
+\documentclass[10pt,a4paper,twocolumn,openany]{book}
+
+\usepackage[theme=ludeum,system=game,bg=full]{lib/rpg-book}
+\usepackage[english]{babel}
+\input{config/project}
+
+\begin{document}
+\sffamily
+\selectfont
+\frontmatter
+
+\rpgMakeCover[
+    image = \RpgCoverImage,
+    logo = \RpgLogoPath,
+    title = \RpgAdventureTitle,
+    subtitle = {\RpgAdventureSubtitle\\[2mm]\RpgAuthor\\[1mm]\today}
+]
+
+\tableofcontents
+
+\mainmatter
+\part{The Hook}
+
+\chapter{Overview}
+
+\section{Premise}
+The players are asked to recover a missing courier before dawn. The courier carried something that three factions want—and none of them will say what it is.
+
+\begin{rpg-commentbox}
+	Customize hooks, factions, and stakes for your system. Keep this overview to one page when you can.
+\end{rpg-commentbox}
+
+\section{Setup}
+\begin{rpg-list}
+    \item Ask each player what their character needs before sunrise.
+    \item Establish which faction already approached them.
+    \item Place the courier's last known location on the map.
+\end{rpg-list}
+
+\begin{rpg-warnbox}
+	Safety: discuss surveillance, coercion, and body horror lines before play.
+\end{rpg-warnbox}
+
+\chapter{Scenes}
+
+\section{The Rain Market}
+Crowded stalls, wet stone, overlapping music. The courier was seen arguing with a vendor who sells sealed letters.
+
+\begin{rpg-suggestionbox}
+	If the players stall, have a rival crew arrive and start asking the same questions—louder.
+\end{rpg-suggestionbox}
+
+\header{Market complications}
+\begin{rpg-table}[XX]
+    \textbf{d4} & \textbf{Complication} \\
+    1 & A stall catches fire (smoke, panic) \\
+    2 & A debt collector blocks the alley \\
+    3 & The vendor only speaks in riddles tonight \\
+    4 & Someone pays the PCs to walk away \\
+\end{rpg-table}
+
+\section{The Undercroft}
+Below the market: locked gates, chalk marks, a listening post.
+
+\begin{creaturebox}{Gate Warden}
+	\textit{Obstacle · Loyal · Tired}\\
+	\rpghline
+	\basics[
+	defense = 2,
+	vitality = 12,
+	speed = Close
+	]
+	\rpghline
+	\begin{rpg-traits}
+		\trait{Impulse}{Keep the undercroft quiet}
+		\trait{Leverage}{Knows which keys open which doors}
+	\end{rpg-traits}
+	\rpghline
+	\begin{rpg-creatureaction}[Hold the line]
+		Refuse entry unless given a passphrase, a seal, or a convincing threat.
+	\end{rpg-creatureaction}
+\end{creaturebox}
+
+\chapter{Closing}
+
+\section{Outcomes}
+\begin{rpg-list}
+    \item Courier rescued — factions owe or hunt the PCs.
+    \item Courier lost — the package surfaces elsewhere next session.
+    \item Package opened — rewrite the campaign's central secret.
+\end{rpg-list}
+
+\begin{rpg-quotebox}
+    End on a choice, not an explanation.
+\end{rpg-quotebox}
+
+\end{document}

@@ -1,5 +1,5 @@
 \RequirePackage[titles]{tocloft}
-\RequirePackage[newparttoc]{titlesec}	% Used to adjust (sub)section formatting
+\RequirePackage[newparttoc]{titlesec}
 \RequirePackage{amssymb}
 \RequirePackage{everypage}
 
@@ -7,113 +7,82 @@
   \RequirePackage[toc]{multitoc}
 }{}
 
-% cover
+% Cover: logo + title + subtitle (theme fonts / mark)
 \newkeycommand\rpgMakeCover[
     image=,
     logo=,
     title=Title,
     subtitle=subtitle,
-    ]{
+    ]{%
     \onecolumn
     \thispagestyle{empty}
-    \AddThispageHook{
-        \tikz[remember picture,overlay] \node[inner sep=0pt] at (current page.center){\includegraphics[width=\paperwidth,height=\paperheight]{\commandkey{image}}};
-    }
+    \edef\rpg@coverimage{\commandkey{image}}%
+    \ifx\rpg@coverimage\empty\else
+      \AddThispageHook{%
+        \tikz[remember picture,overlay] \node[inner sep=0pt,opacity=0.35] at (current page.center){%
+          \includegraphics[width=\paperwidth,height=\paperheight]{\rpg@coverimage}};%
+      }%
+    \fi
     \begin{center}
-        \vspace*{-15mm}\includegraphics[width=3cm]{\commandkey{logo}}\\*\vspace*{15mm}
-        \nodesto%
-        \fontsize{48pt}{48pt}
-        \selectfont
-        \fillstroke{[1]}{[0]}{1.5}{\MakeUppercase{\commandkey{title}}}\\*
-        \normalfont\normalsize\includegraphics[width=.5\paperwidth]{lib/book/img/separator}
-        \LARGE\vfill
-        \fontsize{18pt}{18pt}
-        \fillstroke{[1]}{[0]}{0.5}{\textbf{\commandkey{subtitle}}}
+        \vspace*{20mm}%
+        \edef\rpg@coverlogo{\commandkey{logo}}%
+        \ifx\rpg@coverlogo\empty
+          {\rpgLogoMark[2.5cm]}%
+        \else
+          \IfFileExists{\rpg@coverlogo.pdf}{%
+            \includegraphics[width=2.5cm]{\rpg@coverlogo}%
+          }{%
+            \IfFileExists{\rpg@coverlogo.png}{%
+              \includegraphics[width=2.5cm]{\rpg@coverlogo}%
+            }{%
+              {\rpgLogoMark[2.5cm]}%
+            }%
+          }%
+        \fi
+        \par\vspace{12mm}
+        {\rpg@DisplayFont\fontsize{36pt}{42pt}\selectfont
+          \textcolor{ludeumInk}{\commandkey{title}}\par}
+        \vspace{8mm}
+        {\color{ludeumMagenta}\rule{0.4\linewidth}{1.5pt}\par}
+        \vspace{8mm}
+        {\Large\textcolor{ludeumMuted}{\commandkey{subtitle}}\par}
+        \vfill
+        {\small\textcolor{ludeumMuted}{ludeum}\par}
     \end{center}
     \clearpage
-    \twocolumn%
+    \twocolumn
 }
-
-%\newcommand*{\hbPartCover}{lib/book/img/part-cover}
-%\newcommand*{\hbPartSubcover}{lib/book/img/part-cover2}
-%
-%\renewcommand*{\beforepartskip}{\null\vspace*{-55pt}\hspace*{-10pt}}
-%\renewcommand*{\afterpartskip}{\clearpage\hbFullPageArtHook{\hbPartSubcover}}
-%\renewcommand*{\printpartname}{\AddThispageHook{%
-%    \thispagestyle{part}%
-%    \begin{tb*}{\paperwidth}{0pt}{0pt}%
-%      \includegraphics[width=\paperwidth,height=\paperheight]{\hbPartCover}
-%    \end{tb*}%
-%    \begin{tb*}{\paperwidth}{0pt}{0pt}%
-%      \includegraphics[width=\paperwidth]{lib/book/img/header-part-circ}
-%    \end{tb*}%
-%    \begin{tb*}{.5\paperwidth}{0pt}{0pt}%
-%      \includegraphics[width=.5\paperwidth]{lib/book/img/header-part}
-%    \end{tb*}%
-%    \begin{tb*}{.5\paperwidth}{.5\paperwidth}{0pt}
-%      \reflectbox{\includegraphics[width=.5\paperwidth]{lib/book/img/header-part}}
-%    \end{tb*}%
-%  }%
-%  \hspace*{-8pt}\nodesto\fontsize{64pt}{64pt}\selectfont\color{chapter}PART%
-%}
-
-% Adjust section and subsection colors and font (change 0em to 1em if you commented the removal of section numbering)
-%\titleformat{} % cmd
-%[] % shape : hang, block, display, runin, leftmargin, rightmargin, drop, wrap, frame
-%{} % format
-%{} % label
-%{} % sep
-%{} % before code
-%[] % after code
-
-% \titlespacing*{〈command〉}{〈left〉}{〈before-sep〉}{〈after-sep〉}[〈right-sep〉]
-
-
-%%%%%%%%%%%%%% \part
 
 \titleformat{\part}
 [display]
-{\thispagestyle{part}\nodesto\fontsize{50pt}{50pt}\selectfont\color{title1}\filcenter}
-{\partname \thepart}
-{-15pt}
+{\thispagestyle{part}\rpg@DisplayFont\fontsize{42pt}{48pt}\selectfont\color{title1}\filcenter}
+{\partname\ \thepart}
+{-8pt}
 {\Large}
 
-\titlespacing*{\part}{0pt}{-54pt}{0pt}
-
-%%%%%%%%%%%%%% \chapter
+\titlespacing*{\part}{0pt}{-40pt}{0pt}
 
 \titleformat{\chapter}
 [display]
-{\thispagestyle{chapter}\vspace{-60pt}\color{title1}\rpg@TitleFont}
-{\flushright \normalsize \color{title1} \MakeUppercase{\chaptertitlename}{\fontsize{60}{60}\selectfont \color{title1}\thechapter}}
+{\thispagestyle{chapter}\vspace{-50pt}\color{title1}\rpg@TitleFont}
+{\flushright\normalsize\color{ludeumMuted}\MakeUppercase{\chaptertitlename}{\fontsize{48}{48}\selectfont\color{title1}\thechapter}}
 {0em}
 {\Huge}
 [{\titleline{\color{undergold}\titlerule[2pt]}}]
 
-%%%%%%%%%%%%%% \section
-
-\titleformat{\section}%[block]
+\titleformat{\section}
 {\color{title1}\rpg@TitleFont\huge}{\thesection}{0.5em}{}
 [{\titleline{\color{undergold}\titlerule[0.5pt]}}]
 
-%%%%%%%%%%%%%% \subsection
-
-
-\titleformat{\subsection}%[block]
-{\color{title2}\rpg@TitleFont\LARGE}{\thesubsection}{0.5em}{$\bigstar$ }
+\titleformat{\subsection}
+{\color{title2}\rpg@TitleFont\LARGE}{\thesubsection}{0.5em}{}
 [{\titleline{\color{title2}\titlerule[0.5pt]}}]
 
-%%%%%%%%%%%%%% \subsubsection
-
 \titleformat{\subsubsection}
-{\color{title3}\rpg@TitleFont\Large}{\thesubsubsection}{0em}{$\blacktriangleright$ }[]
-
-%%%%%%%%%%%%%% \paragraph
+{\color{title3}\rpg@TitleFont\Large}{\thesubsubsection}{0em}{}[]
 
 \titleformat{\paragraph}
-{\color{title3}\rpg@TitleFont\normalsize\large}{\theparagraph}{0em}{} 
-
-%%%%%%%%%%%%%% \subparagraph
+{\color{title3}\rpg@TitleFont\normalsize\large}{\theparagraph}{0em}{}
 
 \titleformat{\subparagraph}[runin]
 {\normalfont\normalsize\bfseries\slshape}
@@ -124,11 +93,7 @@
 
 \titlespacing*{\subparagraph}{\parindent}{\parskip}{\wordsep}
 
-%%%%%%%%%%%%%% \subtitle
-
-% Special command for magic items, traps, and the like.
 \newcommand{\subtitlesection}[2]{
     \subsubsection{#1}\vspace{-1ex}
     \textit{#2}\vspace{1ex}\par
 }
-
